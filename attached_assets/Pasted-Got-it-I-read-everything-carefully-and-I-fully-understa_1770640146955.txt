@@ -1,0 +1,257 @@
+Got it 👍 I read everything carefully and I *fully understand the flow, roles, animations, and filters* you want.
+Below is a **clear, structured, copy-paste ready MASTER PROMPT** that you can use with any AI coding assistant (or even split phase-wise).
+This is written **exactly for a MERN Stack build** and respects **your dashboard + faculty approval + student filter logic**.
+
+---
+
+## 🔥 MASTER PROMPT – SmartNotes (MERN Stack Project)
+
+> **Project Name:** SmartNotes
+> **Tech Stack:** MERN Stack (MongoDB, Express.js, React.js, Node.js)
+> **Frontend:** React + Tailwind CSS + Framer Motion + GSAP
+> **Backend:** Node.js + Express.js
+> **Database:** MongoDB (Mongoose ODM)
+> **Auth:** JWT + Role-based Authentication
+> **Storage:** Cloudinary / AWS S3 for PDFs & PPTs
+
+---
+
+## 🎯 PROJECT GOAL
+
+Build a **SmartNotes educational portal** where:
+
+* **Admin** manages faculty approvals
+* **Faculty** uploads study materials into groups
+* **Students** filter and access notes class-wise, semester-wise, and subject-wise
+* Website is **highly interactive, animated, and modern**
+
+---
+
+## 🧭 WEBSITE LAYOUT & NAVIGATION FLOW
+
+### 🟦 LEFT SIDEBAR (Dashboard Menu – Fixed)
+
+Create a **left-hand vertical menu bar** with these options:
+
+1. **Home**
+
+   * Redirects to dashboard landing page
+2. **Developers**
+
+   * Page showing **4 developer cards**
+   * Each card includes:
+
+     * Profile image
+     * Name
+     * Role
+     * GitHub / LinkedIn links
+3. **Contact Us**
+
+   * Contact form
+   * User can directly message admin
+   * Fields: Name, Email, Message
+4. **Feedback**
+
+   * Feedback submission form
+   * Stored in database
+   * Visible to admin panel
+
+---
+
+### 🟦 TOP NAVBAR
+
+* **Left side**
+
+  * SmartNotes Logo (icon + text)
+* **Right side**
+
+  * Login Icon
+  * Dropdown for:
+
+    * Admin Login
+    * Faculty Login
+    * Student Login
+
+---
+
+## 🔐 AUTHENTICATION & ROLES
+
+### 👤 Admin
+
+* Login using email + password
+* Dashboard access:
+
+  * View **faculty registration requests**
+  * Accept / Reject faculty
+  * View feedbacks
+  * View contact messages
+
+---
+
+### 👨‍🏫 Faculty
+
+* Faculty registration/login flow:
+
+  * Login request goes to admin
+  * Faculty **cannot access dashboard until admin approves**
+* After approval:
+
+  * Faculty profile page
+  * Faculty can:
+
+    * Create multiple **Groups**
+    * Group fields:
+
+      * Subject
+      * Class
+      * Batch (e.g., 2023)
+      * Department
+    * Upload:
+
+      * PDF
+      * PPT
+      * DOC
+    * Delete groups created by them
+
+---
+
+### 👨‍🎓 Student
+
+* Login/Register
+* Can only **view materials**
+* Cannot upload or modify data
+
+---
+
+## 🏠 DASHBOARD (HOME PAGE)
+
+### 🎨 HERO SECTION
+
+* Unique illustration related to:
+
+  * Notes
+  * Learning
+  * Students & faculty
+* Text explaining:
+
+  * What SmartNotes is
+  * How it helps students
+
+---
+
+### ✨ SCROLL-BASED ANIMATIONS
+
+1. **Branch Cards Section**
+
+   * Cards for departments (Computer, Mechanical, Civil, etc.)
+   * Animate on scroll using **GSAP**
+2. **Developers Section**
+
+   * 4 cards sliding **right → left**
+   * Use **Framer Motion**
+3. **Feedback Section**
+
+   * Animated interactive feedback form
+4. **Footer**
+
+   * Beautiful animated footer
+   * Includes:
+
+     * About Us
+     * Features
+     * Contact
+     * Social links
+
+---
+
+## 🔍 STUDENT FILTER SYSTEM (CORE FEATURE)
+
+On **Home Page after login**, create an advanced filter:
+
+### Filters:
+
+* Batch (e.g., 2023, 2024)
+* Department (Computer Engineering, IT, etc.)
+* Semester
+* Class
+
+### Flow:
+
+1. Student selects filters
+2. Clicks **Apply Filter**
+3. Results show:
+
+   * Faculty Name
+   * Subject
+   * Uploaded Materials
+4. Student can:
+
+   * View
+   * Download notes
+
+---
+
+## 🧠 BACKEND LOGIC REQUIREMENTS
+
+### MongoDB Schemas:
+
+* User (role: admin | faculty | student)
+* FacultyApproval
+* Group
+* Material
+* Feedback
+* ContactMessage
+
+### API Requirements:
+
+* Auth APIs (JWT based)
+* Admin approval APIs
+* Group CRUD APIs
+* File upload APIs
+* Filtered search APIs
+
+---
+
+## 🎥 ANIMATION & UI REQUIREMENTS
+
+* Use **Framer Motion** for:
+
+  * Page transitions
+  * Card animations
+* Use **GSAP** for:
+
+  * Scroll animations
+* Fully responsive
+* Clean UI with Tailwind CSS
+
+---
+
+## ✅ FINAL EXPECTATIONS
+
+* Proper folder structure (client / server)
+* Clean reusable components
+* Role-based protected routes
+* Secure authentication
+* Smooth animations
+* Modern UI
+
+---
+
+## 🧩 OPTIONAL ADVANCED FEATURES (BONUS)
+
+* Faculty profile page
+* Admin analytics dashboard
+* Search inside filtered notes
+* Dark mode
+
+---
+
+If you want next, I can:
+
+* 🔹 Break this into **PHASE-WISE prompts**
+* 🔹 Design **MongoDB schemas**
+* 🔹 Create **API list**
+* 🔹 Generate **frontend folder structure**
+* 🔹 Write **exact AI prompt for Cursor / GitHub Copilot**
+
+Just tell me 👉 **“Next step”** 🚀
