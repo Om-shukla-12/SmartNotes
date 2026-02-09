@@ -4,15 +4,53 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
+import { LayoutShell } from "@/components/layout-shell";
+import { RoleGuard } from "@/components/role-guard";
+
+// Pages
+import Landing from "@/pages/landing";
+import AuthPage from "@/pages/auth";
+import Developers from "@/pages/developers";
+import Contact from "@/pages/contact";
+import Feedback from "@/pages/feedback";
+import StudentDashboard from "@/pages/dashboard/student";
+import FacultyDashboard from "@/pages/dashboard/faculty";
+import AdminDashboard from "@/pages/dashboard/admin";
 
 function Router() {
   return (
-    <Switch>
-      {/* Add pages below */}
-      {/* <Route path="/" component={Home}/> */}
-      {/* Fallback to 404 */}
-      <Route component={NotFound} />
-    </Switch>
+    <LayoutShell>
+      <Switch>
+        {/* Public Routes */}
+        <Route path="/" component={Landing} />
+        <Route path="/auth" component={AuthPage} />
+        <Route path="/developers" component={Developers} />
+        <Route path="/contact" component={Contact} />
+        <Route path="/feedback" component={Feedback} />
+
+        {/* Protected Routes */}
+        <Route path="/dashboard/student">
+          <RoleGuard allowedRoles={["student"]}>
+            <StudentDashboard />
+          </RoleGuard>
+        </Route>
+
+        <Route path="/dashboard/faculty">
+          <RoleGuard allowedRoles={["faculty"]}>
+            <FacultyDashboard />
+          </RoleGuard>
+        </Route>
+
+        <Route path="/dashboard/admin">
+          <RoleGuard allowedRoles={["admin"]}>
+            <AdminDashboard />
+          </RoleGuard>
+        </Route>
+
+        {/* Fallback */}
+        <Route component={NotFound} />
+      </Switch>
+    </LayoutShell>
   );
 }
 
